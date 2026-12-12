@@ -5,6 +5,7 @@ import { enrollInCourse, getCourses } from '../services/api';
 import {
   GraduationCap,
   Lightbulb,
+  Trophy,
 }
 from 'lucide-react';
 import LearningPromoBanner from '../components/LearningPromoBanner';
@@ -51,6 +52,12 @@ const HeroSection: React.FC = () => {
               className="rounded-full border border-amber-100 bg-white px-3.5 py-2 text-sm font-semibold text-amber-700 shadow-sm transition-colors hover:border-amber-300 hover:bg-amber-50"
             >
               Personalised counselling
+            </Link>
+            <Link
+              to="/olympiads"
+              className="rounded-full border border-teal-100 bg-teal-50 px-3.5 py-2 text-sm font-semibold text-teal-800 shadow-sm transition-colors hover:border-teal-300 hover:bg-teal-100"
+            >
+              Olympiads
             </Link>
           </div>
 
@@ -153,6 +160,14 @@ const ModuleCards: React.FC = () => {
       cta: 'Coming Soon',
       icon: Lightbulb,
       color: 'border-emerald-400/20 bg-emerald-400/10',
+    },
+    {
+      title: 'Olympiads',
+      desc: 'Take grade-based Maths, English, and Science Olympiads and earn certificates.',
+      link: '/olympiads',
+      cta: 'Explore Olympiads',
+      icon: Trophy,
+      color: 'border-amber-400/20 bg-amber-400/10',
     },
   ];
 

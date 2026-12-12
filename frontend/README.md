@@ -43,6 +43,34 @@ must separately route `/api` requests to the backend. Set `FRONTEND_URL` in
 `backend/.env` to the public frontend URL if password-reset links should use
 the shared demo address.
 
+## Olympiads module
+
+Open `/olympiads` to try the student journey: grade selection, registration,
+grade-banded eligibility questions, subject selection, individual demo
+registrations, Olympiad and self-assessment tests, and certificate
+viewing/printing. The free eligibility test has 25 questions across Mental
+Maths, Simple Maths, and aptitude, with 30 seconds per question. Each subject
+Olympiad has 50 questions and a 20-minute limit. After the paid Olympiads are
+complete, students take one 60-question self-assessment sectioned into Maths,
+English, and Science (20 questions each); a score of 48/60 is required to pass.
+Registration email is optional, and the City dropdown includes an Others
+choice. Progress is saved in browser local storage. Demo checkout records a
+₹200 registration per selected subject locally; it does not collect or verify
+a payment. The certificate preview can be printed or saved as PDF from the
+browser's print dialog.
+
+## Skill Development course catalog
+
+Open `/courses` (or `/skills/catalog`) to review the five course pathways:
+Skill Development, Career Counseling, Operational Excellence, Basic Computer
+Applications, and Advanced Excel. Each listing shows a short description and a
+brief outline. The catalog is informational; enrollment and learner progress
+are not connected to course delivery yet.
+
+The Courses navbar menu also opens the CBSE, ICSE, and Karnataka State Board
+pages at `/courses/cbse`, `/courses/icse`, and `/courses/state`. These pages
+include class-by-class subject outlines and featured courses.
+
 ### `npm test`
 
 Launches the test runner in the interactive watch mode.\

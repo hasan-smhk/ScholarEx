@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
-import { ArrowLeft, BookOpen, GraduationCap, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookOpen, GraduationCap, Sparkles, Trophy } from 'lucide-react';
 import { registerUser } from '../services/api';
 import BrandMark from '../components/BrandMark';
 
@@ -181,14 +181,23 @@ export default function RegisterPage(): React.ReactElement {
               JZD Scholar<span className="text-teal-300">Ex</span>
             </span>
           </Link>
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-slate-300 transition-colors hover:border-teal-300/40 hover:text-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-300"
-          >
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-            <span className="hidden sm:inline">Back to home</span>
-            <span className="sm:hidden">Home</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              to="/olympiads"
+              className="inline-flex items-center gap-2 rounded-full border border-teal-200/20 bg-teal-300/10 px-4 py-2 text-sm font-semibold text-teal-100 transition-colors hover:border-teal-300/40 hover:bg-teal-300/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-300"
+            >
+              <Trophy aria-hidden="true" className="h-4 w-4" />
+              Olympiads
+            </Link>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-slate-300 transition-colors hover:border-teal-300/40 hover:text-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-300"
+            >
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+              <span className="hidden sm:inline">Back to home</span>
+              <span className="sm:hidden">Home</span>
+            </Link>
+          </div>
         </header>
 
         <main className="flex flex-1 items-center justify-center py-10 sm:py-12">

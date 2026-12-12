@@ -21,6 +21,12 @@ import StudentProfilePage from './pages/StudentProfilePage';
 import StudentReportsPage from './pages/StudentReportsPage';
 import StudentCareerAssessmentPage from './pages/StudentCareerAssessmentPage';
 import StudentCareerReportPage from './pages/StudentCareerReportPage';
+import SkillDevelopmentPage from './pages/SkillDevelopmentPage';
+import OlympiadsPage from './pages/OlympiadsPage';
+import CoursesPage from './pages/CoursesPage';
+import CBSEPage from './pages/CBSEPage';
+import ICSEPage from './pages/ICSEPage';
+import StateBoardPage from './pages/StateBoardPage';
 
 // Components
 import Navbar from './components/Navbar';
@@ -139,13 +145,15 @@ export default function App() {
         <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />
         <Route path="/counseling" element={<ProtectedCourseRoute><StudentCareerAssessmentPage /></ProtectedCourseRoute>} />
 
-        <Route path="/courses" element={<ProtectedCourseRoute><ComingSoonPage /></ProtectedCourseRoute>} />
+        <Route path="/courses" element={<ProtectedCourseRoute><CoursesPage /></ProtectedCourseRoute>} />
         <Route path="/courses/:board" element={<ProtectedCourseRoute><ComingSoonPage /></ProtectedCourseRoute>} />
         <Route path="/course/:courseId" element={<ProtectedCourseRoute><ComingSoonPage /></ProtectedCourseRoute>} />
-        <Route path="/courses/cbse" element={<ProtectedCourseRoute><ComingSoonPage /></ProtectedCourseRoute>} />
-        <Route path="/courses/icse" element={<ProtectedCourseRoute><ComingSoonPage /></ProtectedCourseRoute>} />
-        <Route path="/courses/state" element={<ProtectedCourseRoute><ComingSoonPage /></ProtectedCourseRoute>} />
-        <Route path="/skills" element={<ProtectedCourseRoute><ComingSoonPage /></ProtectedCourseRoute>} />
+        <Route path="/courses/cbse" element={<ProtectedCourseRoute><CBSEPage /></ProtectedCourseRoute>} />
+        <Route path="/courses/icse" element={<ProtectedCourseRoute><ICSEPage /></ProtectedCourseRoute>} />
+        <Route path="/courses/state" element={<ProtectedCourseRoute><StateBoardPage /></ProtectedCourseRoute>} />
+        <Route path="/skills/catalog" element={<ProtectedCourseRoute><CoursesPage /></ProtectedCourseRoute>} />
+        <Route path="/skills/*" element={<ProtectedCourseRoute><SkillDevelopmentPage /></ProtectedCourseRoute>} />
+        <Route path="/olympiads/*" element={<ProtectedCourseRoute><OlympiadsPage /></ProtectedCourseRoute>} />
 
         {/* Counseling Booking Flow */}
         <Route path="/counselors" element={<ProtectedCourseRoute><CounselorListPage /></ProtectedCourseRoute>} />

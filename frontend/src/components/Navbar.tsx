@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Search, Menu, X } from 'lucide-react';
+import { Search, Menu, X, ChevronDown } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import InAppNotificationCenter from './InAppNotificationCenter';
 import BrandMark from './BrandMark';
@@ -21,7 +21,8 @@ const Navbar: React.FC = () => {
     '/courses/icse',
     '/courses/state',
     '/skills',
-  ].includes(pathname);
+    '/olympiads',
+  ].includes(pathname) || pathname.startsWith('/skills/') || pathname.startsWith('/olympiads/');
   const isCompactPage = pathname === '/' || pathname === '/counseling' || pathname === '/counselors';
   const navLinkColor = usesDarkTheme
     ? 'text-slate-300 hover:text-teal-300'
@@ -53,29 +54,44 @@ const Navbar: React.FC = () => {
               Career Counseling
             </Link>
             <Link 
-              to="/courses/cbse" 
-              className={`${navLinkColor} font-medium transition-colors`}
-            >
-              CBSE
-            </Link>
-            <Link 
-              to="/courses/icse" 
-              className={`${navLinkColor} font-medium transition-colors`}
-            >
-              ICSE
-            </Link>
-            <Link 
-              to="/courses/state" 
-              className={`${navLinkColor} font-medium transition-colors`}
-            >
-              State Board
-            </Link>
-            <Link 
-              to="/skills" 
+              to="/skills"
               className={`${navLinkColor} font-medium transition-colors`}
             >
               Skill Development
             </Link>
+            <Link
+              to="/olympiads"
+              className={`${navLinkColor} font-medium transition-colors`}
+            >
+              Olympiads
+            </Link>
+            <details className="relative">
+              <summary className={`${navLinkColor} flex cursor-pointer list-none items-center gap-1 font-medium transition-colors`}>
+                Courses
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              </summary>
+              <div className={`absolute right-0 mt-3 min-w-44 overflow-hidden rounded-xl border shadow-lg ${
+                usesDarkTheme ? 'border-white/10 bg-[#102e38]' : 'border-gray-100 bg-white'
+              }`}>
+                {[
+                  { label: 'ICSE', href: '/courses/icse' },
+                  { label: 'CBSE', href: '/courses/cbse' },
+                  { label: 'State Board', href: '/courses/state' },
+                ].map((course) => (
+                  <Link
+                    key={course.label}
+                    to={course.href}
+                    className={`block px-4 py-3 text-sm font-medium ${
+                      usesDarkTheme
+                        ? 'text-slate-200 hover:bg-white/5 hover:text-teal-300'
+                        : 'text-gray-700 hover:bg-indigo-50 hover:text-indigo-600'
+                    }`}
+                  >
+                    {course.label}
+                  </Link>
+                ))}
+              </div>
+            </details>
           </div>
           
 
@@ -230,33 +246,6 @@ const Navbar: React.FC = () => {
               Free Career Report
             </Link>
             <Link
-              to="/courses/cbse"
-              className={`block rounded-lg px-2 py-2 font-medium ${
-                usesDarkTheme ? 'text-slate-200 hover:bg-white/5 hover:text-teal-300' : 'text-gray-700 hover:bg-indigo-50'
-              }`}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              📚 CBSE
-            </Link>
-            <Link
-              to="/courses/icse"
-              className={`block rounded-lg px-2 py-2 font-medium ${
-                usesDarkTheme ? 'text-slate-200 hover:bg-white/5 hover:text-teal-300' : 'text-gray-700 hover:bg-indigo-50'
-              }`}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              📚 ICSE
-            </Link>
-            <Link
-              to="/courses/state"
-              className={`block rounded-lg px-2 py-2 font-medium ${
-                usesDarkTheme ? 'text-slate-200 hover:bg-white/5 hover:text-teal-300' : 'text-gray-700 hover:bg-indigo-50'
-              }`}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              📚 State Board
-            </Link>
-            <Link
               to="/skills"
               className={`block rounded-lg px-2 py-2 font-medium ${
                 usesDarkTheme ? 'text-slate-200 hover:bg-white/5 hover:text-teal-300' : 'text-gray-700 hover:bg-indigo-50'
@@ -265,6 +254,41 @@ const Navbar: React.FC = () => {
             >
               🎯 Skill Development
             </Link>
+            <Link
+              to="/olympiads"
+              className={`block rounded-lg px-2 py-2 font-medium ${
+                usesDarkTheme ? 'text-slate-200 hover:bg-white/5 hover:text-teal-300' : 'text-gray-700 hover:bg-indigo-50'
+              }`}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              🏆 Olympiads
+            </Link>
+            <details className="rounded-lg px-2 py-2">
+              <summary className={`flex cursor-pointer list-none items-center justify-between font-medium ${
+                usesDarkTheme ? 'text-slate-200 hover:text-teal-300' : 'text-gray-700 hover:text-indigo-600'
+              }`}>
+                Courses
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              </summary>
+              <div className="mt-1 space-y-1 border-l border-current/20 pl-3">
+                {[
+                  { label: 'ICSE', href: '/courses/icse' },
+                  { label: 'CBSE', href: '/courses/cbse' },
+                  { label: 'State Board', href: '/courses/state' },
+                ].map((course) => (
+                  <Link
+                    key={course.label}
+                    to={course.href}
+                    className={`block rounded-lg px-2 py-2 font-medium ${
+                      usesDarkTheme ? 'text-slate-200 hover:bg-white/5 hover:text-teal-300' : 'text-gray-700 hover:bg-indigo-50'
+                    }`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {course.label}
+                  </Link>
+                ))}
+              </div>
+            </details>
 
             {user && (
               <>
